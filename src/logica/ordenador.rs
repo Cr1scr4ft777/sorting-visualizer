@@ -129,4 +129,34 @@ impl Ordenador{
 
         i
     }
+
+    fn heap_sort(v: &mut [i128]) {
+        let n = v.len();
+
+        for i in (0..n/2-1).rev() {
+            Self::heapfy(v,n,i);
+        }
+
+        for i in (0..n).rev() {
+            v.swap(0, i);
+            Self::heapfy(v, i, 0);
+        }
+    }
+
+    fn heapfy(v:&mut [i128], n:usize,mut i:usize){
+        loop {
+            let mut largest = i;
+            let left = 2*i +1;
+            let right = 2*i +2;
+
+            if left < n && v[left] > v[largest] {largest = left}
+            
+            if right < n && v[right] > v[largest] {largest = right}
+            
+            if largest == i {break;}
+
+            v.swap(i, largest);
+            i = largest;
+        }
+    }
 }
