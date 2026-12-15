@@ -130,7 +130,7 @@ impl Ordenador{
         i
     }
 
-    fn heap_sort(v: &mut [i128]) {
+    pub fn heap_sort(v: &mut [i128]) {
         let n = v.len();
 
         for i in (0..n/2-1).rev() {
