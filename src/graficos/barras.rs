@@ -63,7 +63,6 @@ fn actualizar_barras(datos: Res<Datos>, ventana: Single<&Window>,mut barras: Que
 }
 
 fn setup(mut commands: Commands) {
-    // Sin cámara no se ve nada
     commands.spawn(Camera2d);
 
 }
